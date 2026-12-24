@@ -24,7 +24,7 @@
     .wrap {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 48px 20px 72px;
+      padding: 48px 20px 120px;
     }
     header {
       text-align: center;
@@ -54,9 +54,6 @@
       font-family: system-ui, sans-serif;
       font-size: 0.88rem;
     }
-    .channel-link:hover {
-      background: rgba(201, 168, 106, 0.12);
-    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -70,12 +67,32 @@
       display: flex;
       flex-direction: column;
     }
-    .card img {
+    .cover-btn {
+      padding: 0;
+      border: 0;
+      background: #090c11;
+      cursor: pointer;
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+    .cover-btn img {
       width: 100%;
       aspect-ratio: 16 / 9;
       object-fit: cover;
       display: block;
-      background: #090c11;
+    }
+    .play-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(11, 14, 20, 0.86);
+      color: var(--gold);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: system-ui, sans-serif;
+      font-size: 0.8rem;
     }
     .body {
       padding: 16px;
@@ -84,91 +101,166 @@
       gap: 10px;
       flex: 1;
     }
-    .title {
-      margin: 0;
-      font-size: 1.12rem;
-      font-weight: normal;
-      line-height: 1.35;
-    }
-    .note {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
+    .title { margin: 0; font-size: 1.12rem; font-weight: normal; }
+    .note { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .btn {
-      margin-top: auto;
-      display: inline-block;
+      flex: 1;
       text-align: center;
       text-decoration: none;
       color: var(--gold);
+      background: transparent;
       border: 1px solid var(--line);
-      padding: 10px 14px;
+      padding: 9px 12px;
       border-radius: 8px;
+      font-family: system-ui, sans-serif;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .btn:hover, .cover-btn:hover .play-badge {
+      background: rgba(201, 168, 106, 0.14);
+    }
+    .player-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(12, 16, 24, 0.96);
+      border-top: 1px solid var(--line);
+      padding: 12px 18px;
+      backdrop-filter: blur(8px);
+      z-index: 20;
+    }
+    .player-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      gap: 10px;
+    }
+    .player-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
       font-family: system-ui, sans-serif;
       font-size: 0.9rem;
     }
-    .btn:hover {
-      background: rgba(201, 168, 106, 0.12);
+    .player-top audio { flex: 1; min-width: 220px; height: 34px; }
+    .lyrics-box {
+      display: none;
+      max-height: 180px;
+      overflow: auto;
+      white-space: pre-wrap;
+      font-family: Georgia, serif;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--ink);
+      border-top: 1px dashed var(--line);
+      padding-top: 10px;
     }
+    .lyrics-box.open { display: block; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <h1>FISILTI</h1>
-      <p class="subtitle">Altı ilahi — sakin bir durak</p>
+      <p class="subtitle">Altı ilahi — kapağa tıkla, dinle ve sözünü oku</p>
       <a class="channel-link" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube Kanalı (@myfisilti)</a>
     </header>
-    <main class="grid">
-      <article class="card">
-        <img src="./cover/dualarda%20buluşalım.jpg" alt="Dualarda Buluşalım" />
-        <div class="body">
-          <h2 class="title">Dualarda Buluşalım</h2>
-          <p class="note">Peaceful Spiritual Nasheed · 3:22</p>
-          <a class="btn" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube'da Dinle</a>
-        </div>
-      </article>
-      <article class="card">
-        <img src="./cover/true_muslim.jpg" alt="True Muslim — La Ilaha Illallah" />
-        <div class="body">
-          <h2 class="title">True Muslim — La Ilaha Illallah</h2>
-          <p class="note">Peaceful Spiritual Nasheed · 4:02</p>
-          <a class="btn" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube'da Dinle</a>
-        </div>
-      </article>
-      <article class="card">
-        <img src="./cover/allahim_yol_goster.jpg" alt="Hu, Allahım Yol Göster" />
-        <div class="body">
-          <h2 class="title">Hu, Allahım Yol Göster</h2>
-          <p class="note">İlahi &amp; Dinî Ezgi · 4:29</p>
-          <a class="btn" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube'da Dinle</a>
-        </div>
-      </article>
-      <article class="card">
-        <img src="./cover/my_heart_turns_to_you.jpg" alt="My Heart Turns to" />
-        <div class="body">
-          <h2 class="title">My Heart Turns to</h2>
-          <p class="note">Lailahe Illallah · 4:35</p>
-          <a class="btn" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube'da Dinle</a>
-        </div>
-      </article>
-      <article class="card">
-        <img src="./cover/bugun_cuma.jpg" alt="Bugün Cuma" />
-        <div class="body">
-          <h2 class="title">Bugün Cuma — Mübarek Olsun</h2>
-          <p class="note">İlahi · 4:43</p>
-          <a class="btn" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube'da Dinle</a>
-        </div>
-      </article>
-      <article class="card">
-        <img src="./cover/loved_you,_o_prophet_muhammad.jpg" alt="I Loved You, O Prophet Muhammad" />
-        <div class="body">
-          <h2 class="title">I Loved You, O Prophet Muhammad</h2>
-          <p class="note">Sevdim Seni Ey Peygamberim · 3:44</p>
-          <a class="btn" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube'da Dinle</a>
-        </div>
-      </article>
-    </main>
+    <main class="grid" id="grid"></main>
   </div>
+
+  <div class="player-bar">
+    <div class="player-inner">
+      <div class="player-top">
+        <strong id="nowTitle">Parça seçilmedi</strong>
+        <audio id="audio" controls preload="none"></audio>
+        <button class="btn" id="toggleLyrics" type="button" style="flex:0 0 auto;">Sözler</button>
+      </div>
+      <div class="lyrics-box" id="lyricsBox">Bir kapağa tıkladığında aynı addaki söz dosyası burada açılır.</div>
+    </div>
+  </div>
+
+  <script>
+    const tracks = [
+      { key: "dualarda buluşalım", title: "Dualarda Buluşalım", note: "Peaceful Spiritual Nasheed · 3:22" },
+      { key: "true_muslim", title: "True Muslim — La Ilaha Illallah", note: "Peaceful Spiritual Nasheed · 4:02" },
+      { key: "allahim_yol_goster", title: "Hu, Allahım Yol Göster", note: "İlahi & Dinî Ezgi · 4:29" },
+      { key: "my_heart_turns_to_you", title: "My Heart Turns to", note: "Lailahe Illallah · 4:35" },
+      { key: "bugun_cuma", title: "Bugün Cuma — Mübarek Olsun", note: "İlahi · 4:43" },
+      { key: "loved_you,_o_prophet_muhammad", title: "I Loved You, O Prophet Muhammad", note: "Sevdim Seni Ey Peygamberim · 3:44" }
+    ];
+
+    const grid = document.getElementById("grid");
+    const audio = document.getElementById("audio");
+    const nowTitle = document.getElementById("nowTitle");
+    const lyricsBox = document.getElementById("lyricsBox");
+    const toggleLyrics = document.getElementById("toggleLyrics");
+    let currentKey = "";
+
+    const urlFor = (folder, key, ext) => encodeURI(`./${folder}/${key}.${ext}`);
+
+    async function loadLyrics(track) {
+      lyricsBox.textContent = "Sözler yükleniyor...";
+      try {
+        const res = await fetch(urlFor("lyrics", track.key, "txt"), { cache: "no-store" });
+        if (!res.ok) throw new Error();
+        lyricsBox.textContent = await res.text();
+      } catch {
+        lyricsBox.textContent = `lyrics/${track.key}.txt henüz bulunamadı.`;
+      }
+    }
+
+    async function playTrack(track, badgeEl) {
+      const src = urlFor("audio", track.key, "mp3");
+      if (currentKey === track.key && !audio.paused) {
+        audio.pause();
+        if (badgeEl) badgeEl.textContent = "▶ Çal";
+        return;
+      }
+      document.querySelectorAll(".play-badge").forEach(b => b.textContent = "▶ Çal");
+      currentKey = track.key;
+      nowTitle.textContent = track.title;
+      audio.src = src;
+      audio.play().catch(() => {});
+      if (badgeEl) badgeEl.textContent = "❚❚ Duraklat";
+      lyricsBox.classList.add("open");
+      await loadLyrics(track);
+    }
+
+    tracks.forEach(track => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <button class="cover-btn" type="button" aria-label="${track.title} çal">
+          <img src="${urlFor("cover", track.key, "jpg")}" alt="${track.title}" />
+          <span class="play-badge">▶ Çal</span>
+        </button>
+        <div class="body">
+          <h2 class="title">${track.title}</h2>
+          <p class="note">${track.note}</p>
+          <div class="actions">
+            <button class="btn lyrics-btn" type="button">Sözleri Aç</button>
+            <a class="btn" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube</a>
+          </div>
+        </div>
+      `;
+      const badge = card.querySelector(".play-badge");
+      card.querySelector(".cover-btn").addEventListener("click", () => playTrack(track, badge));
+      card.querySelector(".lyrics-btn").addEventListener("click", async () => {
+        currentKey = track.key;
+        nowTitle.textContent = track.title;
+        lyricsBox.classList.add("open");
+        await loadLyrics(track);
+      });
+      grid.appendChild(card);
+    });
+
+    toggleLyrics.addEventListener("click", () => lyricsBox.classList.toggle("open"));
+  </script>
 </body>
 </html>
