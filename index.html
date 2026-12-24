@@ -24,7 +24,7 @@
     .wrap {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 48px 20px 120px;
+      padding: 48px 20px 140px;
     }
     header {
       text-align: center;
@@ -168,7 +168,7 @@
   <div class="wrap">
     <header>
       <h1>FISILTI</h1>
-      <p class="subtitle">Altı ilahi — kapağa tıkla, dinle ve sözünü oku</p>
+      <p class="subtitle">Yedi ilahi — kapağa tıkla, dinle ve sözünü oku</p>
       <a class="channel-link" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube Kanalı (@myfisilti)</a>
     </header>
     <main class="grid" id="grid"></main>
@@ -187,12 +187,13 @@
 
   <script>
     const tracks = [
-      { key: "dualarda buluşalım", title: "Dualarda Buluşalım", note: "Peaceful Spiritual Nasheed · 3:22" },
-      { key: "true_muslim", title: "True Muslim — La Ilaha Illallah", note: "Peaceful Spiritual Nasheed · 4:02" },
-      { key: "allahim_yol_goster", title: "Hu, Allahım Yol Göster", note: "İlahi & Dinî Ezgi · 4:29" },
-      { key: "my_heart_turns_to_you", title: "My Heart Turns to", note: "Lailahe Illallah · 4:35" },
-      { key: "bugun_cuma", title: "Bugün Cuma — Mübarek Olsun", note: "İlahi · 4:43" },
-      { key: "loved_you,_o_prophet_muhammad", title: "I Loved You, O Prophet Muhammad", note: "Sevdim Seni Ey Peygamberim · 3:44" }
+      { key: "dualarda buluşalım", title: "Dualarda Buluşalım", note: "Peaceful Spiritual Nasheed · 3:22", url: "https://youtu.be/ELeaUsj2B68" },
+      { key: "true_muslim", title: "True Muslim — La Ilaha Illallah", note: "Peaceful Spiritual Nasheed · 4:02", url: "https://youtu.be/QFrBBFKpb70" },
+      { key: "allahim_yol_goster", title: "Hu, Allahım Yol Göster", note: "İlahi & Dinî Ezgi · 4:29", url: "https://youtu.be/DeCi15dXCLM" },
+      { key: "my_heart_turns_to_you", title: "My Heart Turns to", note: "Lailahe Illallah · 4:35", url: "https://youtu.be/Y2-_CAQlnOc" },
+      { key: "bugun_cuma", title: "Bugün Cuma — Mübarek Olsun", note: "İlahi · 4:43", url: "https://youtu.be/FPJ_76cO83o" },
+      { key: "loved_you,_o_prophet_muhammad", title: "I Loved You, O Prophet Muhammad", note: "Sevdim Seni Ey Peygamberim · 3:44", url: "https://youtu.be/gnNpfJ-6JrU" },
+      { key: "he_gives_though_unseen", title: "He Gives, Though Unseen", note: "Peaceful Spiritual Nasheed · 3:17", url: "https://youtu.be/Ocr3pN-V4k0" }
     ];
 
     const grid = document.getElementById("grid");
@@ -245,7 +246,7 @@
           <p class="note">${track.note}</p>
           <div class="actions">
             <button class="btn lyrics-btn" type="button">Sözleri Aç</button>
-            <a class="btn" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube</a>
+            <a class="btn" href="${track.url}" target="_blank" rel="noopener">YouTube</a>
           </div>
         </div>
       `;
