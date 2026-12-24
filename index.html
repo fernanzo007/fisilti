@@ -7,261 +7,368 @@
   <style>
     :root {
       --bg: #0b0e14;
-      --card: #121722;
+      --panel: #121722;
+      --panel-2: #171e2d;
       --ink: #efe9dc;
       --muted: #a69d8b;
       --gold: #c9a86a;
-      --line: rgba(201, 168, 106, 0.22);
+      --line: rgba(201, 168, 106, 0.24);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: radial-gradient(circle at top, #171e2e 0%, var(--bg) 60%);
+      background: radial-gradient(circle at top, #182032 0%, var(--bg) 62%);
       color: var(--ink);
       font-family: Georgia, "Times New Roman", serif;
       min-height: 100vh;
     }
     .wrap {
-      max-width: 1040px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 48px 20px 140px;
+      padding: 28px 20px 110px;
     }
     header {
-      text-align: center;
-      margin-bottom: 40px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
       border-bottom: 1px solid var(--line);
-      padding-bottom: 24px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
     }
-    h1 {
-      margin: 0 0 10px;
+    .brand h1 {
+      margin: 0;
       font-weight: normal;
-      letter-spacing: 0.14em;
-      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 0.16em;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
       color: var(--gold);
     }
-    .subtitle {
-      margin: 0 0 16px;
+    .brand p {
+      margin: 4px 0 0;
       color: var(--muted);
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
     .channel-link {
-      display: inline-block;
       color: var(--gold);
       text-decoration: none;
       border: 1px solid var(--line);
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-family: system-ui, sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
-    .grid {
+    .studio {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+      gap: 24px;
+      align-items: start;
     }
-    .card {
-      background: var(--card);
+    .stage {
+      background: var(--panel);
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      position: sticky;
+      top: 18px;
     }
-    .cover-btn {
-      padding: 0;
-      border: 0;
+    .stage-cover-wrap {
+      position: relative;
       background: #090c11;
       cursor: pointer;
-      position: relative;
-      display: block;
-      width: 100%;
     }
-    .cover-btn img {
+    .stage-cover-wrap img {
       width: 100%;
       aspect-ratio: 16 / 9;
       object-fit: cover;
       display: block;
     }
-    .play-badge {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      background: rgba(11, 14, 20, 0.86);
-      color: var(--gold);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-family: system-ui, sans-serif;
-      font-size: 0.8rem;
+    .stage-body {
+      padding: 20px;
+      display: grid;
+      gap: 14px;
     }
-    .body {
-      padding: 16px;
+    .stage-head {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .title { margin: 0; font-size: 1.12rem; font-weight: normal; }
-    .note { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .stage-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: normal;
+    }
+    .stage-note {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
     .actions {
-      margin-top: auto;
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
     .btn {
-      flex: 1;
-      text-align: center;
       text-decoration: none;
       color: var(--gold);
       background: transparent;
       border: 1px solid var(--line);
-      padding: 9px 12px;
+      padding: 9px 14px;
       border-radius: 8px;
       font-family: system-ui, sans-serif;
       font-size: 0.86rem;
       cursor: pointer;
     }
-    .btn:hover, .cover-btn:hover .play-badge {
-      background: rgba(201, 168, 106, 0.14);
+    .btn:hover, .thumb:hover, .thumb.active {
+      background: rgba(201, 168, 106, 0.13);
     }
-    .player-bar {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: rgba(12, 16, 24, 0.96);
-      border-top: 1px solid var(--line);
-      padding: 12px 18px;
-      backdrop-filter: blur(8px);
-      z-index: 20;
+    audio {
+      width: 100%;
+      height: 38px;
     }
-    .player-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: grid;
-      gap: 10px;
+    .lyrics-panel {
+      border-top: 1px dashed var(--line);
+      padding-top: 14px;
     }
-    .player-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+    .lyrics-label {
       font-family: system-ui, sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
     }
-    .player-top audio { flex: 1; min-width: 220px; height: 34px; }
-    .lyrics-box {
-      display: none;
-      max-height: 180px;
+    .lyrics-text {
+      max-height: 280px;
       overflow: auto;
       white-space: pre-wrap;
+      line-height: 1.65;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+    .catalog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      font-family: system-ui, sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .thumb {
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .thumb.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(201, 168, 106, 0.35);
+    }
+    .thumb img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      background: #090c11;
+    }
+    .thumb-meta {
+      padding: 10px 12px;
+      display: grid;
+      gap: 4px;
+    }
+    .thumb-title {
       font-family: Georgia, serif;
       font-size: 0.95rem;
-      line-height: 1.6;
-      color: var(--ink);
-      border-top: 1px dashed var(--line);
-      padding-top: 10px;
+      line-height: 1.25;
     }
-    .lyrics-box.open { display: block; }
+    .thumb-note {
+      font-family: system-ui, sans-serif;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    @media (max-width: 900px) {
+      .studio { grid-template-columns: 1fr; }
+      .stage { position: static; }
+    }
+    @media (max-width: 520px) {
+      .thumbs { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>FISILTI</h1>
-      <p class="subtitle">Yedi ilahi — kapağa tıkla, dinle ve sözünü oku</p>
+      <div class="brand">
+        <h1>FISILTI</h1>
+        <p>Sağdaki kapaktan seç — büyük sahnede dinle ve sözünü oku</p>
+      </div>
       <a class="channel-link" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube Kanalı (@myfisilti)</a>
     </header>
-    <main class="grid" id="grid"></main>
-  </div>
 
-  <div class="player-bar">
-    <div class="player-inner">
-      <div class="player-top">
-        <strong id="nowTitle">Parça seçilmedi</strong>
-        <audio id="audio" controls preload="none"></audio>
-        <button class="btn" id="toggleLyrics" type="button" style="flex:0 0 auto;">Sözler</button>
-      </div>
-      <div class="lyrics-box" id="lyricsBox">Bir kapağa tıkladığında aynı addaki söz dosyası burada açılır.</div>
-    </div>
+    <main class="studio">
+      <section class="stage" aria-live="polite">
+        <div class="stage-cover-wrap" id="stageCoverBtn" title="Çal / Duraklat">
+          <img id="stageImg" src="./cover/dualarda_bulusalim.jpg" alt="Dualarda Buluşalım" />
+        </div>
+        <div class="stage-body">
+          <div class="stage-head">
+            <div>
+              <h2 class="stage-title" id="stageTitle">Dualarda Buluşalım</h2>
+              <p class="stage-note" id="stageNote">Peaceful Spiritual Nasheed · 3:22</p>
+            </div>
+            <div class="actions">
+              <button class="btn" id="playBtn" type="button">▶ Çal</button>
+              <a class="btn" id="ytBtn" href="https://youtu.be/ELeaUsj2B68" target="_blank" rel="noopener">YouTube</a>
+            </div>
+          </div>
+          <audio id="audio" controls preload="none"></audio>
+          <div class="lyrics-panel">
+            <div class="lyrics-label" id="lyricsLabel">Sözler — dualarda_bulusalim.txt</div>
+            <div class="lyrics-text" id="lyricsText">Sözler yükleniyor...</div>
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="catalog-head">
+          <span>İlahiler (7)</span>
+          <span id="statusText">Hazır</span>
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+      </aside>
+    </main>
   </div>
 
   <script>
     const tracks = [
-      { key: "dualarda buluşalım", title: "Dualarda Buluşalım", note: "Peaceful Spiritual Nasheed · 3:22", url: "https://youtu.be/ELeaUsj2B68" },
-      { key: "true_muslim", title: "True Muslim — La Ilaha Illallah", note: "Peaceful Spiritual Nasheed · 4:02", url: "https://youtu.be/QFrBBFKpb70" },
-      { key: "allahim_yol_goster", title: "Hu, Allahım Yol Göster", note: "İlahi & Dinî Ezgi · 4:29", url: "https://youtu.be/DeCi15dXCLM" },
-      { key: "my_heart_turns_to_you", title: "My Heart Turns to", note: "Lailahe Illallah · 4:35", url: "https://youtu.be/Y2-_CAQlnOc" },
-      { key: "bugun_cuma", title: "Bugün Cuma — Mübarek Olsun", note: "İlahi · 4:43", url: "https://youtu.be/FPJ_76cO83o" },
-      { key: "loved_you,_o_prophet_muhammad", title: "I Loved You, O Prophet Muhammad", note: "Sevdim Seni Ey Peygamberim · 3:44", url: "https://youtu.be/gnNpfJ-6JrU" },
-      { key: "he_gives_though_unseen", title: "He Gives, Though Unseen", note: "Peaceful Spiritual Nasheed · 3:17", url: "https://youtu.be/Ocr3pN-V4k0" }
+      { key: "dualarda_bulusalim", audioFile: "dualarda_bulusalim.mp3", coverFile: "dualarda_bulusalim.jpg", lyricsFile: "dualarda_bulusalim.txt", title: "Dualarda Buluşalım", note: "Peaceful Spiritual Nasheed · 3:22", url: "https://youtu.be/ELeaUsj2B68" },
+      { key: "true_muslim", audioFile: "true_muslim.mp3", coverFile: "true_muslim.jpg", lyricsFile: "true_muslim.txt", title: "True Muslim — La Ilaha Illallah", note: "Peaceful Spiritual Nasheed · 4:02", url: "https://youtu.be/QFrBBFKpb70" },
+      { key: "allahim_yol_goster", audioFile: "allahım_yol_goster.mp3", coverFile: "allahim_yol_goster.jpg", lyricsFile: "allahim_yol_goster.txt", title: "Hu, Allahım Yol Göster", note: "İlahi & Dinî Ezgi · 4:29", url: "https://youtu.be/DeCi15dXCLM" },
+      { key: "my_heart_turns_to_you", audioFile: "my_heart_turns_to_you.mp3", coverFile: "my_heart_turns_to_you.jpg", lyricsFile: "my_heart_turns_to_you.txt", title: "My Heart Turns to", note: "Lailahe Illallah · 4:35", url: "https://youtu.be/Y2-_CAQlnOc" },
+      { key: "bugun_cuma", audioFile: "Bugun Cuma-video.mp3", coverFile: "bugun_cuma.jpg", lyricsFile: "bugun_cuma.txt", title: "Bugün Cuma — Mübarek Olsun", note: "İlahi · 4:43", url: "https://youtu.be/FPJ_76cO83o" },
+      { key: "loved_you,_o_prophet_muhammad", audioFile: "loved_you,_o_prophet_muhammad.mp3", coverFile: "loved_you,_o_prophet_muhammad.jpg", lyricsFile: "loved_you,_o_prophet_muhammad.txt", title: "I Loved You, O Prophet Muhammad", note: "Sevdim Seni Ey Peygamberim · 3:44", url: "https://youtu.be/gnNpfJ-6JrU" },
+      { key: "he_gives_though_unseen", audioFile: "he_gives_unseen.mp3", coverFile: "he_gives_though_unseen.jpg", lyricsFile: "he_gives_though_unseen.txt", title: "He Gives, Though Unseen", note: "Peaceful Spiritual Nasheed · 3:17", url: "https://youtu.be/Ocr3pN-V4k0" }
     ];
 
-    const grid = document.getElementById("grid");
-    const audio = document.getElementById("audio");
-    const nowTitle = document.getElementById("nowTitle");
-    const lyricsBox = document.getElementById("lyricsBox");
-    const toggleLyrics = document.getElementById("toggleLyrics");
-    let currentKey = "";
+    const urlFor = (folder, fileName) => encodeURI(`./${folder}/${fileName}`);
 
-    const urlFor = (folder, key, ext) => encodeURI(`./${folder}/${key}.${ext}`);
+    const thumbsEl = document.getElementById("thumbs");
+    const stageImg = document.getElementById("stageImg");
+    const stageCoverBtn = document.getElementById("stageCoverBtn");
+    const stageTitle = document.getElementById("stageTitle");
+    const stageNote = document.getElementById("stageNote");
+    const playBtn = document.getElementById("playBtn");
+    const ytBtn = document.getElementById("ytBtn");
+    const audio = document.getElementById("audio");
+    const lyricsLabel = document.getElementById("lyricsLabel");
+    const lyricsText = document.getElementById("lyricsText");
+    const statusText = document.getElementById("statusText");
+
+    let activeIndex = 0;
 
     async function loadLyrics(track) {
-      lyricsBox.textContent = "Sözler yükleniyor...";
+      lyricsLabel.textContent = `Sözler — ${track.lyricsFile}`;
+      lyricsText.textContent = "Sözler yükleniyor...";
       try {
-        const res = await fetch(urlFor("lyrics", track.key, "txt"), { cache: "no-store" });
+        const res = await fetch(urlFor("lyrics", track.lyricsFile), { cache: "no-store" });
         if (!res.ok) throw new Error();
-        lyricsBox.textContent = await res.text();
+        lyricsText.textContent = await res.text();
       } catch {
-        lyricsBox.textContent = `lyrics/${track.key}.txt henüz bulunamadı.`;
+        lyricsText.textContent = `lyrics/${track.lyricsFile} bulunamadı.`;
       }
     }
 
-    async function playTrack(track, badgeEl) {
-      const src = urlFor("audio", track.key, "mp3");
-      if (currentKey === track.key && !audio.paused) {
-        audio.pause();
-        if (badgeEl) badgeEl.textContent = "▶ Çal";
+    function syncActiveCard() {
+      [...thumbsEl.children].forEach((el, idx) => {
+        el.classList.toggle("active", idx === activeIndex);
+      });
+    }
+
+    async function selectTrack(index, autoPlay = true) {
+      const track = tracks[index];
+      const changed = index !== activeIndex;
+      activeIndex = index;
+      syncActiveCard();
+
+      stageImg.src = urlFor("cover", track.coverFile);
+      stageImg.alt = track.title;
+      stageTitle.textContent = track.title;
+      stageNote.textContent = track.note;
+      ytBtn.href = track.url;
+
+      if (changed || !audio.src) {
+        audio.src = urlFor("audio", track.audioFile);
+        await loadLyrics(track);
+      }
+
+      if (autoPlay) {
+        try {
+          await audio.play();
+          statusText.textContent = "Çalıyor";
+        } catch {
+          statusText.textContent = "Oynatmaya hazır";
+        }
+      }
+    }
+
+    function togglePlay() {
+      if (!audio.src) {
+        selectTrack(activeIndex, true);
         return;
       }
-      document.querySelectorAll(".play-badge").forEach(b => b.textContent = "▶ Çal");
-      currentKey = track.key;
-      nowTitle.textContent = track.title;
-      audio.src = src;
-      audio.play().catch(() => {});
-      if (badgeEl) badgeEl.textContent = "❚❚ Duraklat";
-      lyricsBox.classList.add("open");
-      await loadLyrics(track);
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
     }
 
-    tracks.forEach(track => {
-      const card = document.createElement("article");
-      card.className = "card";
-      card.innerHTML = `
-        <button class="cover-btn" type="button" aria-label="${track.title} çal">
-          <img src="${urlFor("cover", track.key, "jpg")}" alt="${track.title}" />
-          <span class="play-badge">▶ Çal</span>
-        </button>
-        <div class="body">
-          <h2 class="title">${track.title}</h2>
-          <p class="note">${track.note}</p>
-          <div class="actions">
-            <button class="btn lyrics-btn" type="button">Sözleri Aç</button>
-            <a class="btn" href="${track.url}" target="_blank" rel="noopener">YouTube</a>
-          </div>
-        </div>
-      `;
-      const badge = card.querySelector(".play-badge");
-      card.querySelector(".cover-btn").addEventListener("click", () => playTrack(track, badge));
-      card.querySelector(".lyrics-btn").addEventListener("click", async () => {
-        currentKey = track.key;
-        nowTitle.textContent = track.title;
-        lyricsBox.classList.add("open");
-        await loadLyrics(track);
-      });
-      grid.appendChild(card);
+    audio.addEventListener("play", () => {
+      playBtn.textContent = "❚❚ Duraklat";
+      statusText.textContent = "Çalıyor";
+    });
+    audio.addEventListener("pause", () => {
+      playBtn.textContent = "▶ Çal";
+      statusText.textContent = "Duraklatıldı";
+    });
+    audio.addEventListener("error", () => {
+      statusText.textContent = "Ses dosyası açılamadı";
     });
 
-    toggleLyrics.addEventListener("click", () => lyricsBox.classList.toggle("open"));
+    playBtn.addEventListener("click", togglePlay);
+    stageCoverBtn.addEventListener("click", togglePlay);
+
+    tracks.forEach((track, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thumb" + (idx === 0 ? " active" : "");
+      btn.innerHTML = `
+        <img src="${urlFor("cover", track.coverFile)}" alt="${track.title}" loading="lazy" />
+        <div class="thumb-meta">
+          <div class="thumb-title">${track.title}</div>
+          <div class="thumb-note">${track.note}</div>
+        </div>
+      `;
+      btn.addEventListener("click", () => selectTrack(idx, true));
+      thumbsEl.appendChild(btn);
+    });
+
+    selectTrack(0, false);
   </script>
 </body>
 </html>
