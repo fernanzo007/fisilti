@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fısıltı</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #121722;
+      --ink: #efe9dc;
+      --muted: #a69d8b;
+      --gold: #c9a86a;
+      --line: rgba(201, 168, 106, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #171e2e 0%, var(--bg) 60%);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-weight: normal;
+      letter-spacing: 0.14em;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--gold);
+    }
+    .subtitle {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .channel-link {
+      display: inline-block;
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: system-ui, sans-serif;
+      font-size: 0.88rem;
+    }
+    .channel-link:hover {
+      background: rgba(201, 168, 106, 0.12);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      background: #090c11;
+    }
+    .body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: normal;
+      line-height: 1.35;
+    }
+    .note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .btn {
+      margin-top: auto;
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      color: var(--gold);
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: system-ui, sans-serif;
+      font-size: 0.9rem;
+    }
+    .btn:hover {
+      background: rgba(201, 168, 106, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>FISILTI</h1>
+      <p class="subtitle">Altı ilahi — sakin bir durak</p>
+      <a class="channel-link" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube Kanalı (@myfisilti)</a>
+    </header>
+    <main class="grid">
+      <article class="card">
+        <img src="./covers/1.jpg" alt="Dualarda Buluşalım" />
+        <div class="body">
+          <h2 class="title">Dualarda Buluşalım</h2>
+          <p class="note">Peaceful Spiritual Nasheed · 3:22</p>
+          <a class="btn" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube'da Dinle</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="./covers/2.jpg" alt="True Muslim — La Ilaha Illallah" />
+        <div class="body">
+          <h2 class="title">True Muslim — La Ilaha Illallah</h2>
+          <p class="note">Peaceful Spiritual Nasheed · 4:02</p>
+          <a class="btn" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube'da Dinle</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="./covers/3.jpg" alt="Hu, Allahım Yol Göster" />
+        <div class="body">
+          <h2 class="title">Hu, Allahım Yol Göster</h2>
+          <p class="note">İlahi & Dinî Ezgi · 4:29</p>
+          <a class="btn" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube'da Dinle</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="./covers/4.jpg" alt="My Heart Turns to" />
+        <div class="body">
+          <h2 class="title">My Heart Turns to</h2>
+          <p class="note">Lailahe Illallah · 4:35</p>
+          <a class="btn" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube'da Dinle</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="./covers/5.jpg" alt="Bugün Cuma" />
+        <div class="body">
+          <h2 class="title">Bugün Cuma — Mübarek Olsun</h2>
+          <p class="note">İlahi · 4:43</p>
+          <a class="btn" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube'da Dinle</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="./covers/6.jpg" alt="I Loved You, O Prophet Muhammad" />
+        <div class="body">
+          <h2 class="title">I Loved You, O Prophet Muhammad</h2>
+          <p class="note">Sevdim Seni Ey Peygamberim · 3:44</p>
+          <a class="btn" href="https://www.youtube.com/@myfisilti" target="_blank" rel="noopener">YouTube'da Dinle</a>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
